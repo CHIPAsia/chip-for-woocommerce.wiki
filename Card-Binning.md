@@ -55,6 +55,10 @@ Explanation:
 1. If the card is entitled for promotion, partially capture the amount.
 1. If the card is not entitled for promotion, capture full amount.
 
+Screenshot
+
+<img width="1213" alt="Screenshot 2023-12-20 at 11 59 23 AM" src="https://github.com/CHIPAsia/chip-for-woocommerce/assets/19372567/03e04a56-2137-49e0-82a3-19ecdeef119c">
+
 # Scenario 2: Block payment when the customer using unsupported card
 
 ```php

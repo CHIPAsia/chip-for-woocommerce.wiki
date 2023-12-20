@@ -90,4 +90,4 @@ function add_capture_chip($order, $payment, $chip) {
 
 # Things to note
 
-Since Authorize and Capture technique is not compatible with tokenized card, it advisable to deactivate tokenization support. This can be achieved by ticking *Disable card recurring* support option in CHIP for WooCommerce.
+Since this (Authorize and Capture) technique is not compatible with tokenized card, it advisable to deactivate tokenization support. This can be achieved by ticking *Disable card recurring* support option in CHIP for WooCommerce.

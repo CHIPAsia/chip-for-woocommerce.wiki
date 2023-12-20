@@ -21,7 +21,7 @@ function add_capture_chip($order, $payment, $chip) {
   }
 	
   $masked_pan = $payment['transaction_data']['extra']['masked_pan'];
-  $card_pan = substr($masked_pan, 6);
+  $card_pan = substr($masked_pan, 0, 6);
 
   $accepted_bin = ['444433'];
   if (in_array($card_pan, $accepted_bin)) {
@@ -66,7 +66,7 @@ function add_capture_chip($order, $payment, $chip) {
   }
   
   $masked_pan = $payment['transaction_data']['extra']['masked_pan'];
-  $card_pan = substr($masked_pan, 6);
+  $card_pan = substr($masked_pan, 0, 6);
   
   $accepted_bin = ['444433'];
   if (in_array($card_pan, $accepted_bin)) {

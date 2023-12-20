@@ -78,11 +78,10 @@ function add_capture_chip($order, $payment, $chip) {
     $chip->api()->release_payment( $payment['id'] );
   }
 }
-
+```
 Explanation:
 
 1. After authorization, the system will able to identify the card by check against *masked_pan*.
 1. The first 6 digits is available to identify if the card is supported.
 1. If the card is supported, capture the amount.
 1. If the card is not supported, release back the amount.
-```

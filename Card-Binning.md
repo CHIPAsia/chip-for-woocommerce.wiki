@@ -1,5 +1,3 @@
-# Card Binning
-
 In some cases you want to allow payment for specific card only or want to give instant cashback when the payer are using specific card. To achieve that, you are required to separate the process of Authorization and Capture by setting `skip_capture` parameter during a create purchase API.
 
 Assuming you are using CHIP Card for collecting card payment, the id will become `wc_gateway_chip_3`. Hence, we will add filter with that id as follows:
@@ -13,7 +11,7 @@ function add_skip_capture_chip($params, $chip) {
 }
 ```
 
-## Scenario 1: Give instant discount when payer using specific card
+# Scenario 1: Give instant discount when payer using specific card
 ```php
 add_action('wc_wc_gateway_chip_3_before_handle_callback_order', 'add_capture_chip', 10, 3);
 
@@ -57,7 +55,7 @@ Explanation:
 1. If the card is entitled for promotion, partially capture the amount.
 1. If the card is not entitled for promotion, capture full amount.
 
-## Scenario 2: Block payment when the customer using unsupported card
+# Scenario 2: Block payment when the customer using unsupported card
 
 ```php
 add_action('wc_wc_gateway_chip_3_before_handle_callback_order', 'add_capture_chip', 10, 3);

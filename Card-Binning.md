@@ -8,8 +8,8 @@ Assuming you are using CHIP Card for collecting card payment, the id will become
 add_filter('wc_wc_gateway_chip_3_purchase_params', 'add_skip_capture_chip', 10, 2);
 
 function add_skip_capture_chip($params, $chip) {
-	$params['skip_capture'] = true;
-	return $params;
+  $params['skip_capture'] = true;
+  return $params;
 }
 ```
 
@@ -18,35 +18,35 @@ function add_skip_capture_chip($params, $chip) {
 add_action('wc_wc_gateway_chip_3_before_handle_callback_order', 'add_capture_chip', 10, 3);
 
 function add_capture_chip($order, $payment, $chip) {
-	if ($payment['status'] != 'hold') {
-		return $order;
-	}
+  if ($payment['status'] != 'hold') {
+    return $order;
+  }
 	
-	$masked_pan = $payment['transaction_data']['extra']['masked_pan'];
-	$card_pan = substr($masked_pan, 6);
-	
-	$accepted_bin = ['444433'];
-	if (in_array($card_pan[0], $accepted_bin)) {
-		// Instant 10% discount
-		$discount_amount = round($payment['purchase']['total'] * 10 / 100);
-		
-		$item_fee = new WC_Order_Item_Fee();
+  $masked_pan = $payment['transaction_data']['extra']['masked_pan'];
+  $card_pan = substr($masked_pan, 6);
 
-        $item_fee->set_name( 'Bank Promo Discount' );
-        $item_fee->set_amount( -$discount_amount / 100 );
-        $item_fee->set_total( -$discount_amount / 100);
-        $order->add_item( $item_fee );
-		
-		$order->add_order_note( 'The payment has been captured by code snippet and bank promo discount has been applied' );
-		
-		$order->calculate_totals();
-		$order->save();
+  $accepted_bin = ['444433'];
+  if (in_array($card_pan[0], $accepted_bin)) {
+    // Instant 10% discount
+    $discount_amount = round($payment['purchase']['total'] * 10 / 100);
+    
+    $item_fee = new WC_Order_Item_Fee();
 
-		$chip->api()->capture_payment( $payment['id'], ['amount' => $payment['purchase']['total'] - $discount_amount] );
-	} else {
-		$chip->api()->capture_payment( $payment['id'] );
-	    $order->add_order_note( 'The payment has been captured by code snippet' );
-	}
+      $item_fee->set_name( 'Bank Promo Discount' );
+      $item_fee->set_amount( -$discount_amount / 100 );
+      $item_fee->set_total( -$discount_amount / 100);
+      $order->add_item( $item_fee );
+    
+    $order->add_order_note( 'The payment has been captured by code snippet and bank promo discount has been applied' );
+    
+    $order->calculate_totals();
+    $order->save();
+
+    $chip->api()->capture_payment( $payment['id'], ['amount' => $payment['purchase']['total'] - $discount_amount] );
+  } else {
+    $chip->api()->capture_payment( $payment['id'] );
+    $order->add_order_note( 'The payment has been captured by code snippet' );
+  }
 }
 ```
 
@@ -56,18 +56,18 @@ function add_capture_chip($order, $payment, $chip) {
 add_action('wc_wc_gateway_chip_3_before_handle_callback_order', 'add_capture_chip', 10, 3);
 
 function add_capture_chip($order, $payment, $chip) {
-	if ($payment['status'] != 'hold') {
-		return $order;
-	}
-	
-	$masked_pan = $payment['transaction_data']['extra']['masked_pan'];
-	$card_pan = substr($masked_pan, 6);
-	
-	$accepted_bin = ['444433'];
-	if (in_array($card_pan[0], $accepted_bin)) {
-		$chip->api()->capture_payment( $payment['id'] );
-	} else {
-		$chip->api()->release_payment( $payment['id'] );
-	}
+  if ($payment['status'] != 'hold') {
+    return $order;
+  }
+  
+  $masked_pan = $payment['transaction_data']['extra']['masked_pan'];
+  $card_pan = substr($masked_pan, 6);
+  
+  $accepted_bin = ['444433'];
+  if (in_array($card_pan[0], $accepted_bin)) {
+    $chip->api()->capture_payment( $payment['id'] );
+  } else {
+    $chip->api()->release_payment( $payment['id'] );
+  }
 }
 ```

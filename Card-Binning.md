@@ -48,14 +48,14 @@ function add_capture_chip($order, $payment, $chip) {
 }
 ```
 
-Explanation:
+## Explanation:
 
 1. After authorization, the system will able to identify the card by check against *masked_pan*.
 1. The first 6 digits is available to identify if the card is entitled for promotion.
 1. If the card is entitled for promotion, partially capture the amount.
 1. If the card is not entitled for promotion, capture full amount.
 
-Screenshot
+## Screenshot
 
 <img width="1213" alt="Screenshot 2023-12-20 at 11 59 23 AM" src="https://github.com/CHIPAsia/chip-for-woocommerce/assets/19372567/03e04a56-2137-49e0-82a3-19ecdeef119c">
 
@@ -81,7 +81,7 @@ function add_capture_chip($order, $payment, $chip) {
   }
 }
 ```
-Explanation:
+## Explanation:
 
 1. After authorization, the system will able to identify the card by check against *masked_pan*.
 1. The first 6 digits is available to identify if the card is supported.

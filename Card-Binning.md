@@ -24,7 +24,7 @@ function add_capture_chip($order, $payment, $chip) {
   $card_pan = substr($masked_pan, 6);
 
   $accepted_bin = ['444433'];
-  if (in_array($card_pan[0], $accepted_bin)) {
+  if (in_array($card_pan, $accepted_bin)) {
     // Instant 10% discount
     $discount_amount = round($payment['purchase']['total'] * 10 / 100);
     
@@ -69,7 +69,7 @@ function add_capture_chip($order, $payment, $chip) {
   $card_pan = substr($masked_pan, 6);
   
   $accepted_bin = ['444433'];
-  if (in_array($card_pan[0], $accepted_bin)) {
+  if (in_array($card_pan, $accepted_bin)) {
     $chip->api()->capture_payment( $payment['id'] );
     $order->add_order_note( 'The payment has been captured by code snippet' );
   } else {

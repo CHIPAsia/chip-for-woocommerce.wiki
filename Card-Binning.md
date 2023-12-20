@@ -50,6 +50,13 @@ function add_capture_chip($order, $payment, $chip) {
 }
 ```
 
+Explanation:
+
+1. After authorization, the system will able to identify the card by check against *masked_pan*.
+1. The first 6 digits is available to identify if the card is entitled for promotion.
+1. If the card is entitled for promotion, partially capture the amount.
+1. If the card is not entitled for promotion, capture full amount.
+
 ## Scenario 2: Block payment when the customer using unsupported card
 
 ```php
@@ -66,8 +73,16 @@ function add_capture_chip($order, $payment, $chip) {
   $accepted_bin = ['444433'];
   if (in_array($card_pan[0], $accepted_bin)) {
     $chip->api()->capture_payment( $payment['id'] );
+    $order->add_order_note( 'The payment has been captured by code snippet' );
   } else {
     $chip->api()->release_payment( $payment['id'] );
   }
 }
+
+Explanation:
+
+1. After authorization, the system will able to identify the card by check against *masked_pan*.
+1. The first 6 digits is available to identify if the card is supported.
+1. If the card is supported, capture the amount.
+1. If the card is not supported, release back the amount.
 ```

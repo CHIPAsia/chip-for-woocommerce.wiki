@@ -87,3 +87,7 @@ function add_capture_chip($order, $payment, $chip) {
 1. The first 6 digits is available to identify if the card is supported.
 1. If the card is supported, capture the amount.
 1. If the card is not supported, release back the amount.
+
+# Things to note
+
+Since Authorize and Capture technique is not compatible with tokenized card, it advisable to deactivate tokenization support. This can be achieved by ticking *Disable card recurring* support option in CHIP for WooCommerce.

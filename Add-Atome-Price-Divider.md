@@ -23,5 +23,10 @@ add_action('wp_head', [new CustomAPriceDivider(), 'handle']);
 You can use any available code snippet plugin. The one that we have tested is: [Code Snippets](https://wordpress.org/plugins/code-snippets/)
 
 # Example
+Code Snippet configuration:
+
 <img width="1286" alt="Screenshot 2024-01-02 at 12 13 52 PM" src="https://github.com/CHIPAsia/chip-for-woocommerce/assets/19372567/1ccef8aa-0ad8-4912-b8ca-67f2811f69fe">
 
+Product page:
+
+<img width="1461" alt="Screenshot 2024-01-02 at 12 18 15 PM" src="https://github.com/CHIPAsia/chip-for-woocommerce/assets/19372567/b4672700-6db6-4e46-a081-1bbc00038a48">

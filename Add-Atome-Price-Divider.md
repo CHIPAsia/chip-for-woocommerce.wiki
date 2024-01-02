@@ -1,4 +1,4 @@
-Add the following code to add Atome Price Divider on your WooCommerce site.
+Add the following code snippet to add Atome Price Divider on your WooCommerce site.
 
 ```php
 
@@ -19,3 +19,5 @@ class CustomAPriceDivider
 
 add_action('wp_head', [new CustomAPriceDivider(), 'handle']);
 ```
+
+## Example

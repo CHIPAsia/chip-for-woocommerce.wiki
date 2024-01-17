@@ -6,6 +6,9 @@ Assuming you are using CHIP Card for collecting card payment, the id will become
 add_filter('wc_wc_gateway_chip_3_purchase_params', 'add_skip_capture_chip', 10, 2);
 
 function add_skip_capture_chip($params, $chip) {
+  if ($params['platform'] == 'woocommerce_subscriptions') {
+    return $params;
+  }
   $params['skip_capture'] = true;
   return $params;
 }
